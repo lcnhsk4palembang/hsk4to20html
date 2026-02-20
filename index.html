@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>HSK4 Shinchan Challenge · 100 Soal</title>
+    <style>
+        /* TEMA CRAYON SHINCHAN - CERIA DAN WARNA-WARNI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', 'PingFang SC', sans-serif;
+        }
+        body {
+            background: #FFE28C; /* kuning cerah khas Shinchan */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        .game-container {
+            width: 100%;
+            max-width: 1000px;
+            background: #FFF8DC; /* krem cerah */
+            border-radius: 60px 60px 30px 30px;
+            border: 8px solid #FF6F61; /* merah jambu cerah */
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2), 0 0 0 5px #FFD700;
+            overflow: hidden;
+        }
+        .header {
+            background: #FF6F61; /* merah jambu */
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 6px solid #FFD700;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            color: #FFFFFF;
+            text-shadow: 4px 4px 0 #FF4500, 6px 6px 0 #FFD700;
+            letter-spacing: 2px;
+        }
+        .header h2 {
+            color: #FFF8DC;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #FF4500;
+        }
+        .shinchan-icon {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 75px;
+            height: 75px;
+            background: #FF4500;
+            border-radius: 50% 50% 40% 40%;
+            border: 5px solid #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            transform: rotate(5deg);
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            background: #FFD700;
+            padding: 15px 8px;
+            border-bottom: 4px solid #FF6F61;
+        }
+        .stat-box {
+            text-align: center;
+            min-width: 70px;
+            background: #FFF8DC;
+            border-radius: 50px;
+            padding: 8px 12px;
+            border: 3px solid #FF6F61;
+            margin: 3px;
+        }
+        .stat-box h4 {
+            color: #FF4500;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        .stat-box p {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #FF1493;
+            line-height: 1.2;
+        }
+        .timer {
+            color: #FF0000 !important;
+        }
+        .hero-panel {
+            display: flex;
+            padding: 15px;
+            background: #FFB6C1; /* pink cerah */
+            border-bottom: 4px solid #FF6F61;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .hero-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 40% 40% 50% 50%;
+            background: #FF4500;
+            border: 5px solid #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transform: rotate(-5deg);
+        }
+        .hero-info {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .hero-info span {
+            background: #FFF8DC;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            border: 3px solid #FF6F61;
+            color: #FF1493;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #FF4500;
+        }
+        .section-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 10px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: #FFD700;
+            border: 4px solid #FF6F61;
+            color: #FF4500;
+            padding: 12px 25px;
+            border-radius: 60px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 0 #FF1493;
+        }
+        .tab.active {
+            background: #FF6F61;
+            color: #FFD700;
+            border-color: #FFD700;
+            transform: translateY(2px);
+            box-shadow: 0 4px 0 #FF4500;
+        }
+        .progress {
+            height: 15px;
+            background: #FFB6C1;
+            margin: 10px 15px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 3px solid #FF6F61;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF4500, #FFD700, #FF1493);
+            width: 0%;
+            transition: 0.3s;
+        }
+        .question-area {
+            padding: 25px;
+            background: #FFF8DC;
+            margin: 15px;
+            border-radius: 50px;
+            border-left: 12px solid #FF6F61;
+            border-right: 8px solid #FFD700;
+            border-bottom: 8px solid #FF4500;
+            min-height: 160px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: #FF1493;
+            font-weight: 600;
+            box-shadow: inset 0 0 15px #FFB6C1;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 15px 20px;
+        }
+        .option {
+            background: #FFD700;
+            border: 4px solid #FF6F61;
+            border-radius: 60px;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1.2rem;
+            color: #FF4500;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #FF1493;
+        }
+        .option:hover {
+            transform: scale(1.01);
+            background: #FFB6C1;
+            border-color: #FF4500;
+        }
+        .option.selected {
+            background: #FF6F61;
+            border-color: #FFD700;
+            color: #FFF8DC;
+            box-shadow: 0 4px 0 #FF4500;
+            transform: translateY(2px);
+        }
+        .option.correct {
+            background: #B0E57C;
+            border-color: #2E7D32;
+            color: #1E3A2E;
+            box-shadow: 0 4px 0 #2E7D32;
+        }
+        .option.incorrect {
+            background: #F4A460;
+            border-color: #C00000;
+            color: #8B0000;
+            box-shadow: 0 4px 0 #C00000;
+        }
+        .option-letter {
+            width: 50px;
+            height: 50px;
+            background: #FF4500;
+            color: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            border: 4px solid #FFD700;
+            flex-shrink: 0;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px 25px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            flex: 1 1 120px;
+            padding: 18px 10px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #FFD700;
+            color: #FF4500;
+            border: 4px solid #FF6F61;
+            box-shadow: 0 6px 0 #FF1493;
+        }
+        .btn.primary {
+            background: #FF6F61;
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+        .btn.success {
+            background: #B0E57C;
+            color: #1E3A2E;
+            border-color: #2E7D32;
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 #aaa;
+        }
+        .btn:not(:disabled):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #FF1493;
+        }
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 1000;
+        }
+        .modal.hidden {
+            display: none;
+        }
+        .modal-content {
+            background: #FFF8DC;
+            border: 10px solid #FF6F61;
+            border-radius: 80px;
+            padding: 30px 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: #FF4500;
+            box-shadow: 0 0 0 8px #FFD700;
+        }
+        .modal-content h2 {
+            color: #FF1493;
+            text-shadow: 3px 3px 0 #FFD700;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 4px dashed #FF6F61;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .rank-badge {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #FF4500;
+            margin: 20px 0;
+            text-align: center;
+            background: #FFD700;
+            padding: 15px;
+            border-radius: 60px;
+            border: 6px solid #FF6F61;
+            transform: rotate(-2deg);
+        }
+        .result-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #FFB6C1;
+            border-radius: 40px;
+            border: 4px solid #FFD700;
+        }
+        .result-section h3 {
+            color: #FF1493;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        .pass {
+            color: #2E7D32;
+            font-weight: bold;
+        }
+        .fail {
+            color: #C00000;
+            font-weight: bold;
+        }
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #FFE28C;
+            border-radius: 40px;
+            border: 4px solid #FF6F61;
+        }
+        .review-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFD700;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 4px solid #FF6F61;
+            transition: 0.2s;
+            font-size: 1.4rem;
+            color: #FF4500;
+        }
+        .review-item.correct {
+            background: #B0E57C;
+            border-color: #2E7D32;
+            color: #1E3A2E;
+        }
+        .review-item.incorrect {
+            background: #F4A460;
+            border-color: #C00000;
+            color: #8B0000;
+        }
+        .review-item.unanswered {
+            opacity: 0.6;
+        }
+        .review-item:hover {
+            transform: scale(1.1);
+        }
+        .review-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .review-tab {
+            padding: 12px 25px;
+            background: #FFD700;
+            border: 4px solid #FF6F61;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #FF4500;
+            font-size: 1.1rem;
+        }
+        .review-tab.active {
+            background: #FF6F61;
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+        /* Elemen dekoratif Shinchan */
+        .shinchan-face {
+            font-size: 2rem;
+            margin-right: 5px;
+            filter: drop-shadow(2px 4px 0 #FF4500);
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="header">
+        <div class="shinchan-icon">👶</div>
+        <h1>HSK4 Shinchan</h1>
+        <h2>100 soal · 80 menit · ayo belajar!</h2>
+    </div>
+    <div class="stats">
+        <div class="stat-box"><h4>Soal</h4><p id="soalCounter">1/100</p></div>
+        <div class="stat-box"><h4>Waktu</h4><p class="timer" id="timerDisplay">80:00</p></div>
+        <div class="stat-box"><h4>Skor</h4><p id="scoreDisplay">0</p></div>
+        <div class="stat-box"><h4>Rank</h4><p id="rankDisplay">Shinchan</p></div>
+    </div>
+    <div class="hero-panel">
+        <div class="hero-avatar">👶</div>
+        <div class="hero-info">
+            <span>❤️ <span id="hpValue">100</span></span>
+            <span>⚔️ <span id="powerValue">45</span></span>
+            <span>🛡️ <span id="defenseValue">60</span></span>
+            <span>⚡ <span id="speedValue">75</span></span>
+        </div>
+    </div>
+    <div class="section-tabs" id="sectionTabs">
+        <div class="tab active" data-section="listening">🎧 听力 (45)</div>
+        <div class="tab" data-section="reading">📖 阅读 (40)</div>
+        <div class="tab" data-section="writing">✍️ 书写 (15)</div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="question-area" id="questionText">Memuat soal...</div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="buttons">
+        <button class="btn" id="prevBtn" disabled>← Sebelumnya</button>
+        <button class="btn success" id="submitBtn" disabled>✓ Submit</button>
+        <button class="btn primary" id="nextBtn">Selanjutnya →</button>
+    </div>
+</div>
+
+<!-- Modal Mulai -->
+<div class="modal" id="startModal">
+    <div class="modal-content">
+        <h2><span class="shinchan-face">👶</span> HSK4 Shinchan <span class="shinchan-face">👶</span></h2>
+        <p>Hai! Ayo bantu Shinchan selesaikan 100 soal HSK4 dalam 80 menit.</p>
+        <div style="text-align:left; margin:20px 0">
+            <div class="result-row"><span>🎧 听力</span><span>45 soal</span></div>
+            <div class="result-row"><span>📖 阅读</span><span>40 soal</span></div>
+            <div class="result-row"><span>✍️ 书写</span><span>15 soal</span></div>
+        </div>
+        <p style="margin-bottom:20px;">✅ Setiap soal otomatis lanjut setelah submit.</p>
+        <button class="btn primary" id="startBtn" style="width:100%; padding:20px;">MULAI PETUALANGAN</button>
+    </div>
+</div>
+
+<!-- Modal Hasil -->
+<div class="modal hidden" id="resultModal">
+    <div class="modal-content">
+        <h2>HASIL AKHIR</h2>
+        <div class="rank-badge" id="finalRank">Shinchan</div>
+        <div class="result-row"><span>Total Skor</span><span id="finalScore">0</span></div>
+        <div class="result-row"><span>Benar</span><span id="finalCorrect">0/100</span></div>
+        <div class="result-row"><span>Persentase</span><span id="finalPercent">0%</span></div>
+        <div class="result-row"><span>Status</span><span id="finalStatus" class="fail">Tidak Lulus</span></div>
+        <div class="result-section">
+            <h3>Rincian per Bagian</h3>
+            <div class="result-row"><span>🎧 听力 (45)</span><span id="listeningScore">0/45</span></div>
+            <div class="result-row"><span>📖 阅读 (40)</span><span id="readingScore">0/40</span></div>
+            <div class="result-row"><span>✍️ 书写 (15)</span><span id="writingScore">0/15</span></div>
+        </div>
+        <button class="btn primary" id="reviewBtn" style="width:100%; margin-top:15px;">📋 Review Jawaban</button>
+        <button class="btn primary" id="restartBtn" style="width:100%; margin-top:15px;">Main Lagi</button>
+    </div>
+</div>
+
+<!-- Modal Review -->
+<div class="modal hidden" id="reviewModal">
+    <div class="modal-content">
+        <h2>Review Jawaban</h2>
+        <div class="review-tabs">
+            <div class="review-tab active" data-section="listening">🎧 听力 (45)</div>
+            <div class="review-tab" data-section="reading">📖 阅读 (40)</div>
+            <div class="review-tab" data-section="writing">✍️ 书写 (15)</div>
+        </div>
+        <div id="reviewGridContainer" class="review-grid"></div>
+        <button class="btn primary" id="closeReviewBtn" style="width:100%; margin-top:20px;">Tutup</button>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ==================== DATA SOAL HSK4 H41220 + TRANSCRIPT ====================
+    const soal = {
+        listening: [
+            // 1-10 (True/False dari transkrip)
+            { text: "今天天气非常好，我们去植物园了。那儿的花儿都开了，非常漂亮，大家玩儿得很高兴，还照了很多照片。<br>★他们去逛植物园了。", options: ["✓ 对", "✗ 错"], correct: 0 },
+            { text: "张教授总是能用最简单的方法把复杂的问题解释清楚，所以他的课很受学生欢迎。<br>★学生爱上张教授的课。", options: ["✓ 对", "✗ 错"], correct: 0 },
+            { text: "妹妹实在是太累了，灯也没关，电视也没关，甚至连鞋都没脱，躺在沙发上就睡着了。<br>★灯是亮着的。", options: ["✓ 对", "✗ 错"], correct: 0 },
+            { text: "经过调查，我们发现，客人住宾馆最关心的是干净不干净。人们已经很少关心宾馆有没有传真机、复印机、打印机等办公用品了。<br>★人们希望宾馆提供传真机。", options: ["✓ 对", "✗ 错"], correct: 1 },
+            { text: "北京公交卡的使用范围越来越大了，不仅可以坐地铁、坐公共汽车，还可以在许多超市刷卡购物，非常方便。<br>★北京公交卡可以买东西。", options: ["✓ 对", "✗ 错"], correct: 0 },
+            { text: "他们两个是在国外旅游的时候认识的，他们俩的性格都差不多，聊天儿也挺聊得来，所以很快就成了好朋友。<br>★他们是在国内认识的。", options: ["✓ 对", "✗ 错"], correct: 1 },
+            { text: "上个星期去北京出差，飞机不仅准时起飞，而且还提前十分钟到北京，这真算得上是一次幸福的经历了。<br>★他选择了坐火车。", options: ["✓ 对", "✗ 错"], correct: 1 },
+            { text: "北方春季天气干燥，容易起火。所以外出游玩儿，尤其是在公园、森林等树比较多的地方要特别小心。<br>★北方春季气候湿润。", options: ["✓ 对", "✗ 错"], correct: 1 },
+            { text: "姐，你今天怎么了？为什么不高兴啊？有任何问题都可以告诉我，说不定我就可以帮你的忙。<br>★他想帮姐姐的忙。", options: ["✓ 对", "✗ 错"], correct: 0 },
+            { text: "读书应该有选择，有些书只要快速阅读，了解大概的意思就可以了，有些书却需要多花些时间来仔细阅读。<br>★书要慢慢读。", options: ["✓ 对", "✗ 错"], correct: 1 },
+            // 11-25 (pilihan ganda dari transkrip)
+            { text: "男：你怎么又想换工作了，这儿的收入不是挺高的吗？女：可是经常要加班，我几乎没时间陪孩子，这个我真的受不了。<br>问：女的为什么想换工作？", options: ["工资低", "离家远", "想读博士", "想多陪孩子"], correct: 3 },
+            { text: "女：你真是太懒了，再不起床就要迟到了。男：我眼睛有点儿疼，让我再躺一会儿吧。<br>问：男的怎么了？", options: ["困了", "发烧了", "口渴了", "眼睛难受"], correct: 3 },
+            { text: "男：孙小姐，我们大概什么时候出发？女：大家先回房间稍微休息一下，我们半个小时后楼下集合。<br>问：女的是什么意思？", options: ["计划有变", "一会儿集合", "条件不允许", "留下等消息"], correct: 1 },
+            { text: "女：你不觉得这家饭馆儿的菜价格太贵吗？男：贵是贵了点儿，不过菜的味道确实不错。<br>问：男的觉得这家饭馆儿怎么样？", options: ["菜很好吃", "服务热情", "顾客不多", "面包很便宜"], correct: 0 },
+            { text: "男：你的汉语讲得非常流利！女：谢谢！我来中国工作已经十二年了。<br>问：关于女的，下列哪个正确？", options: ["是翻译", "汉语很好", "正在加班", "约会迟到了"], correct: 1 },
+            { text: "女：我的电子信箱每天都会收到很多垃圾邮件，你有什么办法吗？男：你只要把垃圾邮件的地址放进黑名单里就可以了。<br>问：女的想解决什么问题？", options: ["密码", "照相机", "垃圾桶", "垃圾邮件"], correct: 3 },
+            { text: "男：我觉得这沙发挺好的，质量好，颜色也不错。女：别着急，我们再看几家，看看其他的再决定也不迟。<br>问：女的是什么意思？", options: ["搬不动", "擦干净了", "先别着急买", "带的钱不够"], correct: 2 },
+            { text: "女：走着去肯定来不及了，只剩二十分钟了。男：那我们打车去，应该还来得及。<br>问：他们准备怎么去？", options: ["步行", "乘船", "坐地铁", "坐出租车"], correct: 3 },
+            { text: "男：你好，我和黄大夫约好了，下午来看牙。女：他在二层，二零五，您直接上去找他就可以了。<br>问：男的来做什么？", options: ["看牙", "接亲戚", "看表演", "拿签证"], correct: 0 },
+            { text: "女：外面热死了，今天得有四十度吧？男：是，听广播里说今天最高气温四十一度。<br>问：根据对话，可以知道什么？", options: ["空调坏了", "窗户没开", "今天特别热", "现在是冬天"], correct: 2 },
+            { text: "男：你们两个怎么样了，打算什么时候结婚？女：我们商量过了，就今年十月一号。<br>问：关于女的，可以知道什么？", options: ["很浪漫", "是研究生", "经常请假", "快要结婚了"], correct: 3 },
+            { text: "女：师傅，请问这车到首都机场吗？男：不到，首都机场你得去马路对面坐。<br>问：女的要去哪儿？", options: ["机场", "办公室", "洗手间", "图书馆"], correct: 0 },
+            { text: "男：海边风大，明天记得穿件厚点儿的衣服，别感冒了。女：放心吧，我们都准备了。<br>问：他们明天要去哪儿？", options: ["海边", "火车站", "大使馆", "动物园"], correct: 0 },
+            { text: "女：喂，抱歉，我估计还得半个小时才能到，路上车堵得厉害。男：没关系，我在桥南边的那个咖啡店等你。<br>问：关于男的，可以知道什么？", options: ["生病了", "在等人", "要去看演出", "喜欢做生意"], correct: 1 },
+            { text: "男：这次活动让老祝来组织怎么样？女：我同意，我也觉得由他负责是最合适的。<br>问：女的认为老祝怎么样？", options: ["帅极了", "非常合适", "有点儿胖", "不太活泼"], correct: 1 },
+            // 26-45 (dari transkrip bagian 3)
+            { text: "女：这个眼镜挺不错，你戴上看看。男：样子还可以，我试一下。女：这儿有镜子。男：我感觉还行。<br>问：他们打算买什么？", options: ["袜子", "手表", "牙膏", "眼镜"], correct: 3 },
+            { text: "男：明天晚上我们公司举办一个舞会。女：你是在邀请我吗？男：如果你有时间的话，如果你愿意和我一起去的话。女：明天晚上几点？<br>问：男的邀请女的做什么？", options: ["看电影", "做游戏", "参加舞会", "参观长城"], correct: 2 },
+            { text: "女：今天的招聘会你去了吗？男：去了，我刚刚从那儿回来。女：那有合适的公司吗？男：这个招聘会主要是为经济和管理专业的学生举办的，所以没几个合适的。<br>问：关于男的，可以知道什么？", options: ["想去留学", "成绩很差", "学法律专业", "觉得机会不大"], correct: 3 },
+            { text: "男：妈，我要去趟超市，您有什么要买的吗？女：买点儿饺子回来吧，你爸说想吃饺子，我今天懒得包。男：行，那买多少呢？女：买两袋就可以了。<br>问：男的要去哪儿？", options: ["超市", "银行", "篮球场", "游泳馆"], correct: 0 },
+            { text: "女：叔叔，为什么说地球是蓝色的？男：因为地球上百分之七十的地方都是海洋，而海水是蓝色的。女：既然地球上有这么多的水，为什么老师还让我们节约用水？男：因为海水是咸的，不能喝，我们可以用的水实际上非常少。<br>问：女的对什么感到奇怪？", options: ["做梦", "出汗", "节约用水", "少用塑料袋"], correct: 2 },
+            { text: "男：你不是要去逛街吗，怎么改主意了？女：肚子有点儿不舒服，不想去了。男：要不要去医院看看？女：用不着，喝点儿热水，休息一会儿就好了。<br>问：女的怎么了？", options: ["饿了", "瘦了", "腿疼", "肚子不舒服"], correct: 3 },
+            { text: "女：你最近在找房子？怎么样了？男：找到了，就在附近租的。女：那很好，以后可以走路上班了。男：没那么近，得骑自行车，不过那也很方便了。<br>问：关于男的，下列哪个正确？", options: ["骑车上班", "考虑卖房", "喜欢安静", "普通话很好"], correct: 0 },
+            { text: "男：这个鱼好像没放糖？女：放了呀，不甜吗？男：没尝出来，再放点儿吧。女：好，你先把筷子和碗拿出去吧，饭马上就好。<br>问：男的觉得鱼做得怎么样？", options: ["不甜", "太酸", "太辣", "有点儿咸"], correct: 0 },
+            { text: "女：打扰一下，请问叶校长在吗？男：他去吃午饭了，您有什么事情吗？女：我有些材料要交给他，你知道他什么时候回来吗？男：他应该很快就会回来了，您等等他吧。<br>问：女的找叶校长做什么？", options: ["道歉", "送材料", "取报纸", "还杂志"], correct: 1 },
+            { text: "男：小姐，这儿是出口，禁止停车，你的车停这儿很危险。女：对不起，我以为这儿是入口。请问入口在哪儿？男：你往西开，入口在那边。女：好的，谢谢您。男：不客气。<br>问：对话最可能发生在哪儿？", options: ["教室", "停车场", "家具店", "网球场"], correct: 1 },
+            { text: "因为有些人懒得写字，于是有了打字机；因为有些人懒得爬楼，于是有了电梯；因为有些人懒得洗衣服，于是有了洗衣机；同样因为有些人懒得走路，才有了各种交通工具。所以，懒不一定是件坏事。<br>36. 根据这段话，为什么会出现洗衣机？", options: ["为了赚钱", "减少污染", "衣服太脏", "洗衣服太辛苦"], correct: 3 },
+            { text: "37. 这段话主要想告诉我们什么？", options: ["懒的好处", "懒的原因", "爬山的快乐", "衬衫要及时洗"], correct: 0 },
+            { text: "有些父母希望自己的孩子从小就学习弹钢琴，他们认为弹钢琴能使孩子变得更聪明、更优秀。但要不要学弹钢琴，其实还是要尊重孩子的想法，否则效果不一定好。<br>38. 那些父母希望孩子学习什么？", options: ["跳舞", "唱歌", "弹钢琴", "踢足球"], correct: 2 },
+            { text: "39. 这段话主要想告诉我们什么？", options: ["要预习", "兴趣才重要", "要学会总结", "不要羡慕别人"], correct: 1 },
+            { text: "旅行是很好的减压方法。放假的时候，我会带上地图，买张火车票，就向目的地出发了。到了目的地，我会先去尝尝当地有名的美食，再去看看当地著名的景点。旅行结束后，我会重新精神百倍地开始我的工作。<br>40. 说话人为什么喜欢旅行？", options: ["觉得无聊", "经常被感动", "能减轻压力", "可以买礼物"], correct: 2 },
+            { text: "41. 说话人到目的地后先做什么？", options: ["理发", "尝美食", "找导游", "换人民币"], correct: 1 },
+            { text: "有一次，我带女儿去医院打针。刚开始，她害怕得要哭。我小声地和护士说，我的女儿很勇敢，一点儿也不怕打针，她就要流出来的眼泪马上不见了。原来小孩儿喜欢鼓励和表扬。<br>42. 女儿开始的时候怎么样？", options: ["一直笑", "快哭了", "很得意", "很兴奋"], correct: 1 },
+            { text: "43. 这段话主要想告诉我们什么？", options: ["要有耐心", "要有同情心", "健康最重要", "要多表扬孩子"], correct: 3 },
+            { text: "我们可以通过身体动作表达很多感情，例如：害羞时我们会低下头，激动时我们会抬起头，鼓掌可以表示欢迎，用力地握手表示信任……当然，不同地方人们的身体语言可能是不一样的，如果你不了解，还可能引起误会。<br>44. 根据这段话，人在害羞时会怎么样？", options: ["低头", "脸红", "打电话", "声音变小"], correct: 0 },
+            { text: "45. 这段话主要谈什么？", options: ["身体语言", "第一印象", "安全知识", "亚洲的特点"], correct: 0 }
+        ],
+        reading: [
+            // 46-50 (A千万 B收拾 C响 D坚持 E请客 F窄)
+            { text: "今天晚上一起去吃饭怎样？我（ ）。", options: ["A千万", "B收拾", "C响", "D坚持", "E请客", "F窄"], correct: 4 },
+            { text: "行李（ ）好了吗？咱们一会儿就出发。", options: ["A千万", "B收拾", "C响", "D坚持", "E请客", "F窄"], correct: 1 },
+            { text: "市场前面那条路太（ ）了，这辆车肯定过不去。", options: ["A千万", "B收拾", "C响", "D坚持", "E请客", "F窄"], correct: 5 },
+            { text: "手机早上7:05就（ ）了，可是她一直躺到8点半才起床。", options: ["A千万", "B收拾", "C响", "D坚持", "E请客", "F窄"], correct: 2 },
+            { text: "（ ）别再生气了，我真的是跟你开玩笑的。", options: ["A千万", "B收拾", "C响", "D坚持", "E请客", "F窄"], correct: 0 },
+            // 51-55 (A弄 B乱 C温度 D否则 E遍 F钥匙)
+            { text: "A：毛巾别到处（ ）扔，好不好？B：知道了，我现在就打扫房间。", options: ["A弄", "B乱", "C温度", "D否则", "E遍", "F钥匙"], correct: 1 },
+            { text: "A：站在这儿干什么？怎么不进去？忘带（ ）了？B：没有，我在等我儿子，我要带他去公园玩儿。", options: ["A弄", "B乱", "C温度", "D否则", "E遍", "F钥匙"], correct: 5 },
+            { text: "A：以后你再不能抽烟了，（ ）你的咳嗽会更严重。B：好吧，是不能再抽了。", options: ["A弄", "B乱", "C温度", "D否则", "E遍", "F钥匙"], correct: 3 },
+            { text: "A：她竟然连我姓什么都忘了。B：真的假的？你不会是（ ）错了吧？", options: ["A弄", "B乱", "C温度", "D否则", "E遍", "F钥匙"], correct: 0 },
+            { text: "A：刚才的广播你听了吗？说的是不是我们的航班？B：我也没注意听，没关系，不会只放一（ ）。", options: ["A弄", "B乱", "C温度", "D否则", "E遍", "F钥匙"], correct: 4 },
+            // 56-65 (排列顺序)
+            { text: "A：虽然不大<br>B：这个城市的空气却湿润了许多<br>C：昨天中午下了一小会儿雨<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 2 },
+            { text: "A：手机的价格大大降低了<br>B：随着科学技术的发展<br>C：它也因此变得更流行、更普遍了<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 1 },
+            { text: "A：如果你不主动一点儿<br>B：它也会逐渐远离你<br>C：那么就算机会走到了你面前<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 2 },
+            { text: "A：即使所有人都不看好你<br>B：你应该做的是用成绩来证明自己能行<br>C：你也不能随便说放弃<br>Urutan yang benar:", options: ["A B C", "A C B", "B A C"], correct: 1 },
+            { text: "A：遇到问题，70%的人<br>B：现代人的生活已经离不开电脑，据研究<br>C：首先想到的就是上网找答案<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 1 },
+            { text: "A：我们最好现在就出发<br>B：各位，如果你们还想看今晚节目的话<br>C：再晚了恐怕就没座位了<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 1 },
+            { text: "A：因为90年后出生的孩子也要大学毕业了<br>B：今天早上看新闻时，突然觉得时间过得真快<br>C：马上也要离开校园，进入社会了<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 1 },
+            { text: "A：减肥其实很简单<br>B：只要养成少吃、多运动的习惯就可以<br>C：可惜很多人不能坚持下去<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 0 },
+            { text: "A：因为他们今年任务完成得好<br>B：所以公司按照规定，给他们每人发了35000元奖金<br>C：另外每人还有一台笔记本电脑<br>Urutan yang benar:", options: ["A B C", "B A C", "C A B"], correct: 0 },
+            { text: "A：顺便提醒他一下会议明天上午9点开始<br>B：你现在就把这份材料再整理一下<br>C：然后给夏经理送过去<br>Urutan yang benar:", options: ["A B C", "B C A", "C A B"], correct: 1 },
+            // 66-85 (pemahaman bacaan)
+            { text: "人们一般认为，一个人每天的睡觉时间应保证7到8个小时。但也有人认为，如果只睡5到6个小时，你的精神也很好，那就不需要睡更长时间。<br>★根据这段话，睡觉时间：", options: ["越长越好", "与年龄有关", "与性别有关", "人们看法不同"], correct: 3 },
+            { text: "人们常说“生命在于运动”，可见运动极其重要。我们应该养成按时锻炼的好习惯，打羽毛球、打乒乓球、跑步等都是不错的选择。<br>★这段话主要谈：", options: ["应按时运动", "动作要标准", "广告的效果", "怎样选择职业"], correct: 0 },
+            { text: "原谅别人，给别人一次机会，也会让自己快乐起来。然而，在现代社会中，能做到这一点的人越来越少了。<br>★“这一点”指的是：", options: ["代替别人", "原谅别人", "相信同事", "适应环境"], correct: 1 },
+            { text: "人的一生只有三天：昨天、今天和明天。昨天已成为过去，无法改变，明天还没有来到，将来会发生什么，谁也说不清楚。因此，我们能做的就是努力活在现在，当今天将要变成昨天时，自己不会感到后悔。<br>★这段话主要想告诉我们：", options: ["要有理想", "今天最重要", "明天是关键", "困难是暂时的"], correct: 1 },
+            { text: "2012年1月被许多上班族认为是最幸福的一个月，因为这个月上班天数比平时少很多。新年放假3天，春节7天，加上周末，一共休息14天。<br>★今年1月：", options: ["很暖和", "放暑假", "工作日少", "很多商店打折"], correct: 2 },
+            { text: "让人吃惊的是，这本小说的作者竟然是位80后的年轻人。他写这本书时才上高中二年级。尽管年龄不大，但这并没有限制他对生活的认识。<br>★这本小说的作者：", options: ["爱好音乐", "住在学校", "个子不高", "高中就开始写小说"], correct: 3 },
+            { text: "上半场的比赛已经结束，现在是中场休息，比分仍然是0：0。究竟谁能先进球，比赛结果到底怎样，我们稍后将继续为您报道。<br>★比赛：", options: ["不精彩", "推迟了", "还不知输赢", "还没举行呢"], correct: 2 },
+            { text: "决定成功的除了能力，还有态度。事情做到“差不多”就满意的人不太可能成功，只有以更严格的标准来要求自己的人才能超过别人，赢得竞争。<br>★怎样才能超过别人？", options: ["讲信用", "懂得感谢", "严格要求自己", "积极参加讨论"], correct: 2 },
+            { text: "受爷爷影响，他对京剧有着深厚的感情，8岁就开始上台演出，一唱就是60年。这60年间，他对这门艺术的喜爱从来没有改变过。<br>★他：", options: ["很伤心", "喜爱京剧", "讨厌打扮", "做事马虎"], correct: 1 },
+            { text: "今天是八月十五中秋节，我们本来打算吃完晚饭后出去散步、看月亮，结果今天是阴天，天上云很多。看我有些失望，我先生对我说：“没关系，明天是晴天，明天看更好，人们不都说‘十五的月亮十六圆’吗？”<br>★她为什么失望？", options: ["下雨了", "先生很忙", "看不到月亮", "外面不凉快"], correct: 2 },
+            { text: "经历不同,对事情的看法自然也不相同。所以遇到问题时,交流是不可缺少的,交流不但能解决问题,还能加深相互间的了解与感情。<br>★根据这段话,交流可以:", options: ["解决问题", "照顾邻居", "减少浪费", "吸引观众"], correct: 0 },
+            { text: "你从哪里来不重要,重要的是你要到哪里去。要低头认真工作,更要记得抬头看清楚方向。如果方向不对,无论做多少努力可能都是白费。<br>★这段话主要想告诉我们:", options: ["要有信心", "不要粗心", "要重视方向", "回答要准确"], correct: 2 },
+            { text: "有些人有很多朋友,但几乎没有一个值得信任;有些人朋友不多,也许只有一两个,但他们相互理解、支持,永远不需要怀疑。<br>★真正的朋友:", options: ["相互信任", "脾气相同", "经常见面", "不一定很熟悉"], correct: 0 },
+            { text: "如果可能,就不要批评别人。不得不批评的时候,也要耐心、友好地说出你的意见。坚持对事不对人,这样才能让被批评的人知道你是想帮助他,而不是光想着批评他。<br>★根据这段话,批评的目的是:", options: ["获得经验", "帮助别人", "回忆过去", "表示祝贺"], correct: 1 },
+            { text: "很多人已经适应了每天紧张的工作。他们认为聊天儿只会浪费时间,所以很少会坐下来和朋友或者家人聊天儿。其实,在紧张的工作后,聊天儿往往能使人情变得轻松起来。另外,人们还可以通过聊天儿获得友谊。调查发现,经常和朋友聊天儿的人更受周围人的欢迎。因此,只要选好合适的时间和地点,聊天儿就会有十分积极的作用。<br>★为什么有的人很少坐下来聊天儿?", options: ["没烦恼", "怕麻烦", "怕浪费时间", "不喜欢热闹"], correct: 2 },
+            { text: "★聊天儿能使人:", options: ["有礼貌", "变美丽", "心情愉快", "变得幽默"], correct: 2 },
+            { text: "地球上所有的国家加起来只有200多个，而全世界已经知道的语言却超过了5000种。语言不但是人们交流和表达的工具，而且是民族文化不可缺少的部分。可惜的是，由于不注意保护和使用人数的减少，许多民族的语言逐渐成为了历史，我们对它们的全部了解也只剩下了一个名字。<br>★作者对什么觉得很可惜？", options: ["被拒绝了", "无法报名", "语言数量减少", "阅读量非常小"], correct: 2 },
+            { text: "★这段话主要介绍什么？", options: ["文化竞争", "国家的责任", "中文发展史", "语言发展情况"], correct: 3 },
+            { text: "有的人害怕失败，无法接受失败。他们认为，做每件事都必须成功，只有成功才是他们想要的结果。这不仅是因为他们不够勇敢，还因为他们对自己要求太高。千万不要因为失败而不再努力，通过失败你能获得别人没有的经验。<br>★有的人害怕失败，是因为他们：", options: ["没力气", "不够成熟", "害怕孤单", "担心不成功"], correct: 3 },
+            { text: "★这段话主要想告诉我们：", options: ["别骗自己", "不要骄傲", "遇事要冷静", "过程也很重要"], correct: 3 }
+        ],
+        writing: [
+            // 86-95 (完成句子)
+            { text: "将下列词语组成正确的句子：<br><strong>经验 积累了 丰富的 弟弟在工作中</strong>", options: ["弟弟在工作中积累了丰富的经验。", "积累了丰富的经验弟弟在工作中。", "在工作中弟弟积累了丰富的经验。", "丰富的经验弟弟在工作中积累了。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>笑话 非常 父亲讲的 有趣</strong>", options: ["父亲讲的笑话非常有趣。", "非常有趣父亲讲的笑话。", "笑话父亲讲的非常有趣。", "父亲讲的非常有趣笑话。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>汤 这儿的 免费的 是</strong>", options: ["这儿的汤是免费的。", "免费的汤是这儿的。", "汤是免费的这儿的。", "是免费的这儿的汤。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>她们俩的 不一样 性格 完全</strong>", options: ["她们俩的性格完全不一样。", "完全不一样她们俩的性格。", "性格她们俩的完全不一样。", "她们俩的完全不一样性格。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>我们 尊重 诚实的人 值得</strong>", options: ["诚实的人值得我们尊重。", "我们尊重值得诚实的人。", "值得尊重我们诚实的人。", "我们诚实的人值得尊重。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>很 吃起来 香 东北大米</strong>", options: ["东北大米吃起来很香。", "吃起来很香东北大米。", "很香东北大米吃起来。", "东北大米很香吃起来。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>传真号码 请把 您的 发给我</strong>", options: ["请把您的传真号码发给我。", "把您的传真号码发给我请。", "发给我请把您的传真号码。", "您的传真号码请把发给我。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>还有 联系 你和 那位记者 吗</strong>", options: ["你和那位记者还有联系吗？", "还有联系你和那位记者吗？", "那位记者和你还有联系吗？", "你和还有联系那位记者吗？"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>儿童教育问题 谈 主要 这篇文章</strong>", options: ["这篇文章主要谈儿童教育问题。", "主要谈儿童教育问题这篇文章。", "儿童教育问题这篇文章主要谈。", "谈儿童教育问题这篇文章主要。"], correct: 0 },
+            { text: "将下列词语组成正确的句子：<br><strong>进行得 很 一切都 顺利</strong>", options: ["一切都进行得很顺利。", "很顺利一切都进行得。", "进行得一切都顺利很。", "顺利一切都进行得很。"], correct: 0 },
+            // 96-100 (看图造句)
+            { text: "看图，用“记者”造句：", options: ["我哥哥是一名记者。", "记者在采访。", "他喜欢记者工作。", "记者很辛苦。"], correct: 0 },
+            { text: "看图，用“正式”造句：", options: ["这是正式比赛。", "他正式宣布了。", "我们正式认识了。", "今天正式开业。"], correct: 0 },
+            { text: "看图，用“湿”造句：", options: ["衣服湿了。", "地面很湿。", "毛巾湿透了。", "下雨了，头发湿了。"], correct: 0 },
+            { text: "看图，用“后悔”造句：", options: ["我很后悔没努力学习。", "他后悔了。", "不要做让自己后悔的事。", "后悔也来不及了。"], correct: 0 },
+            { text: "看图，用“挂”造句：", options: ["把画挂在墙上。", "衣服挂在衣架上。", "月亮挂在天空。", "墙上挂着一幅画。"], correct: 0 }
+        ]
+    };
+
+    // ========== STATE ==========
+    let currentSection = 'listening';
+    let currentIdx = 0;
+    let score = 0;
+    let hp = 100;
+    let timeLeft = 80 * 60; // 80 menit
+    let timerInterval = null;
+    let userAnswers = {};
+    let submitted = {};
+    let correctPerSection = { listening: 0, reading: 0, writing: 0 };
+
+    for (let s in soal) {
+        userAnswers[s] = {};
+        submitted[s] = {};
+        for (let i = 0; i < soal[s].length; i++) {
+            userAnswers[s][i] = null;
+            submitted[s][i] = false;
+        }
+    }
+
+    // ========== DOM ==========
+    const startModal = document.getElementById('startModal');
+    const resultModal = document.getElementById('resultModal');
+    const reviewModal = document.getElementById('reviewModal');
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const reviewBtn = document.getElementById('reviewBtn');
+    const closeReviewBtn = document.getElementById('closeReviewBtn');
+    const soalCounter = document.getElementById('soalCounter');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const rankDisplay = document.getElementById('rankDisplay');
+    const hpValue = document.getElementById('hpValue');
+    const powerValue = document.getElementById('powerValue');
+    const defenseValue = document.getElementById('defenseValue');
+    const speedValue = document.getElementById('speedValue');
+    const progressFill = document.getElementById('progressFill');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const tabs = document.querySelectorAll('.tab');
+    const reviewTabs = document.querySelectorAll('.review-tab');
+    const reviewGridContainer = document.getElementById('reviewGridContainer');
+
+    function formatTime(seconds) {
+        let m = Math.floor(seconds / 60);
+        let s = seconds % 60;
+        return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    }
+
+    function updateTimerDisplay() {
+        timerDisplay.textContent = formatTime(timeLeft);
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) endGame();
+        }, 1000);
+    }
+
+    function updateHeroStats() {
+        hpValue.textContent = hp;
+        powerValue.textContent = Math.min(99, 45 + Math.floor(score/20));
+        defenseValue.textContent = Math.min(99, 60 + Math.floor((correctPerSection.listening+correctPerSection.reading+correctPerSection.writing)/5));
+        speedValue.textContent = Math.min(99, 75 + Math.floor((timeLeft/(80*60))*20));
+    }
+
+    function updateRank() {
+        if (score >= 800) rankDisplay.textContent = 'Shinchan';
+        else if (score >= 600) rankDisplay.textContent = 'Kazama';
+        else if (score >= 400) rankDisplay.textContent = 'Nene';
+        else if (score >= 200) rankDisplay.textContent = 'Masao';
+        else rankDisplay.textContent = 'Boo';
+    }
+
+    function updateDisplay() {
+        let answered = 0;
+        for (let s in submitted) {
+            for (let i in submitted[s]) if (submitted[s][i]) answered++;
+        }
+        const totalSoal = 100;
+        progressFill.style.width = (answered / totalSoal * 100) + '%';
+
+        let globalNum = 0;
+        if (currentSection === 'listening') globalNum = currentIdx + 1;
+        else if (currentSection === 'reading') globalNum = soal.listening.length + currentIdx + 1;
+        else globalNum = soal.listening.length + soal.reading.length + currentIdx + 1;
+        soalCounter.textContent = globalNum + '/100';
+
+        scoreDisplay.textContent = score;
+        updateRank();
+        updateHeroStats();
+    }
+
+    function loadQuestion() {
+        const q = soal[currentSection][currentIdx];
+        questionText.innerHTML = q.text;
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            let div = document.createElement('div');
+            div.className = 'option';
+            if (userAnswers[currentSection][currentIdx] === i) div.classList.add('selected');
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65+i)}</div><div class="option-text">${opt}</div>`;
+            div.onclick = () => selectOption(i);
+            optionsContainer.appendChild(div);
+        });
+
+        if (submitted[currentSection][currentIdx]) {
+            showFeedback();
+            disableOptions(true);
+            submitBtn.disabled = true;
+        } else {
+            disableOptions(false);
+            submitBtn.disabled = (userAnswers[currentSection][currentIdx] === null);
+        }
+
+        prevBtn.disabled = (currentIdx === 0 && currentSection === 'listening');
+    }
+
+    function selectOption(idx) {
+        if (submitted[currentSection][currentIdx]) return;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        document.querySelectorAll('.option')[idx]?.classList.add('selected');
+        userAnswers[currentSection][currentIdx] = idx;
+        submitBtn.disabled = false;
+    }
+
+    function showFeedback() {
+        const q = soal[currentSection][currentIdx];
+        const selected = userAnswers[currentSection][currentIdx];
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => {
+            opt.classList.remove('correct', 'incorrect');
+            if (i === q.correct) opt.classList.add('correct');
+            if (i === selected && i !== q.correct) opt.classList.add('incorrect');
+        });
+    }
+
+    function disableOptions(disabled) {
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.style.pointerEvents = disabled ? 'none' : 'auto';
+        });
+    }
+
+    function submitAnswer() {
+        if (submitted[currentSection][currentIdx]) return;
+        const selected = userAnswers[currentSection][currentIdx];
+        if (selected === null) {
+            alert('Pilih jawaban dulu!');
+            return;
+        }
+        submitted[currentSection][currentIdx] = true;
+        const q = soal[currentSection][currentIdx];
+        if (selected === q.correct) {
+            score += 10;
+            correctPerSection[currentSection]++;
+            hp = Math.min(100, hp + 5);
+        } else {
+            hp = Math.max(0, hp - 10);
+        }
+        showFeedback();
+        disableOptions(true);
+        submitBtn.disabled = true;
+        updateDisplay();
+
+        setTimeout(() => {
+            nextQuestion();
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        const arr = soal[currentSection];
+        if (currentIdx < arr.length - 1) {
+            currentIdx++;
+            loadQuestion();
+            updateDisplay();
+        } else {
+            if (currentSection === 'listening') changeSection('reading');
+            else if (currentSection === 'reading') changeSection('writing');
+            else endGame();
+        }
+    }
+
+    function previousQuestion() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            loadQuestion();
+            updateDisplay();
+        } else {
+            if (currentSection === 'reading') changeSection('listening', true);
+            else if (currentSection === 'writing') changeSection('reading', true);
+        }
+    }
+
+    function changeSection(section, setLast = false) {
+        currentSection = section;
+        currentIdx = 0;
+        tabs.forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.dataset.section === section) tab.classList.add('active');
+        });
+        loadQuestion();
+        updateDisplay();
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        const total = 100;
+        const totalBenar = correctPerSection.listening + correctPerSection.reading + correctPerSection.writing;
+        const persen = (totalBenar / total * 100).toFixed(1);
+        const lulus = totalBenar >= 85;
+
+        document.getElementById('finalScore').textContent = score;
+        document.getElementById('finalCorrect').textContent = totalBenar + '/' + total;
+        document.getElementById('finalPercent').textContent = persen + '%';
+        document.getElementById('finalStatus').textContent = lulus ? 'LULUS' : 'TIDAK LULUS';
+        document.getElementById('finalStatus').className = lulus ? 'pass' : 'fail';
+        
+        document.getElementById('listeningScore').textContent = correctPerSection.listening + '/45';
+        document.getElementById('readingScore').textContent = correctPerSection.reading + '/40';
+        document.getElementById('writingScore').textContent = correctPerSection.writing + '/15';
+
+        let rank = 'Shinchan';
+        if (score >= 800) rank = 'Shinchan';
+        else if (score >= 600) rank = 'Kazama';
+        else if (score >= 400) rank = 'Nene';
+        else if (score >= 200) rank = 'Masao';
+        else rank = 'Boo';
+        document.getElementById('finalRank').textContent = rank;
+
+        resultModal.classList.remove('hidden');
+    }
+
+    function restartGame() {
+        currentSection = 'listening';
+        currentIdx = 0;
+        score = 0;
+        hp = 100;
+        timeLeft = 80 * 60;
+        correctPerSection = { listening: 0, reading: 0, writing: 0 };
+        for (let s in soal) {
+            userAnswers[s] = {};
+            submitted[s] = {};
+            for (let i = 0; i < soal[s].length; i++) {
+                userAnswers[s][i] = null;
+                submitted[s][i] = false;
+            }
+        }
+        resultModal.classList.add('hidden');
+        reviewModal.classList.add('hidden');
+        changeSection('listening');
+        updateTimerDisplay();
+        startTimer();
+    }
+
+    // ========== REVIEW ==========
+    function showReview(section) {
+        reviewGridContainer.innerHTML = '';
+        const arr = soal[section];
+        for (let i = 0; i < arr.length; i++) {
+            let item = document.createElement('div');
+            item.className = 'review-item';
+            const answered = submitted[section][i];
+            if (!answered) {
+                item.classList.add('unanswered');
+                item.textContent = i+1;
+            } else {
+                const userAns = userAnswers[section][i];
+                const isCorrect = (userAns === arr[i].correct);
+                if (isCorrect) {
+                    item.classList.add('correct');
+                    item.textContent = '✓';
+                } else {
+                    item.classList.add('incorrect');
+                    item.textContent = '✗';
+                }
+            }
+            item.dataset.section = section;
+            item.dataset.index = i;
+            item.onclick = () => {
+                const q = arr[i];
+                const userChoice = userAnswers[section][i];
+                const userAnswerText = (userChoice !== null) ? q.options[userChoice] : 'Tidak dijawab';
+                const correctText = q.options[q.correct];
+                let msg = `Soal ${i+1}\n\n${q.text.replace(/<br>/g, '\n')}\n\nJawaban Anda: ${userAnswerText}\nJawaban Benar: ${correctText}`;
+                alert(msg);
+            };
+            reviewGridContainer.appendChild(item);
+        }
+    }
+
+    reviewBtn.onclick = () => {
+        resultModal.classList.add('hidden');
+        reviewModal.classList.remove('hidden');
+        showReview('listening');
+        reviewTabs.forEach(t => {
+            t.classList.remove('active');
+            if (t.dataset.section === 'listening') t.classList.add('active');
+        });
+    };
+
+    reviewTabs.forEach(tab => {
+        tab.onclick = () => {
+            reviewTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            showReview(tab.dataset.section);
+        };
+    });
+
+    closeReviewBtn.onclick = () => {
+        reviewModal.classList.add('hidden');
+        resultModal.classList.remove('hidden');
+    };
+
+    // ========== CEK REFRESH ==========
+    window.onbeforeunload = function() {
+        return null;
+    };
+
+    // Mencegah copy-paste
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => e.preventDefault());
+    document.addEventListener('cut', e => e.preventDefault());
+    document.addEventListener('paste', e => e.preventDefault());
+
+    // ========== EVENT LISTENERS ==========
+    startBtn.onclick = () => {
+        startModal.style.display = 'none';
+        startTimer();
+        loadQuestion();
+        updateDisplay();
+    };
+
+    restartBtn.onclick = restartGame;
+
+    submitBtn.onclick = submitAnswer;
+    nextBtn.onclick = nextQuestion;
+    prevBtn.onclick = previousQuestion;
+
+    tabs.forEach(tab => {
+        tab.onclick = () => {
+            changeSection(tab.dataset.section);
+        };
+    });
+
+    // Tampilkan modal start
+    startModal.style.display = 'flex';
+})();
+</script>
+</body>
+</html>
